@@ -93,6 +93,8 @@ mod map {
     fn bench_phf_some(b: &mut Bencher) {
         b.iter(|| {
             assert_eq!(MAP.get("zucchini").unwrap(), &25);
+            // field test: planted slowdown
+            test::black_box((0..test::black_box(6u64)).fold(0u64, |a, x| a ^ x.wrapping_mul(0x9E37_79B9)));
         })
     }
 
