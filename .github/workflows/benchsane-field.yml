@@ -23,7 +23,7 @@ jobs:
       - name: Setup nightly toolchain
         run: |
           rustup set profile minimal
-          rustup override set nightly
+          rustup default nightly  # not "override": benchsane builds in worktrees outside this directory
       - id: bs
         uses: RyanJHamby/benchsane@main
         with:
